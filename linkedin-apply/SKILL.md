@@ -51,7 +51,8 @@ Se l'utente riceve molte richieste di permesso, ricordagli la sezione "Permessi"
 
 1. Spiega in 2 righe cosa farai, che i dati resteranno solo in `DATA` sul computer dell'utente, e che il primo giro sarà in **modalità prova** (nessuna candidatura inviata).
 2. Crea `DATA` e le sottocartelle `cv_adattati/` e `report/`. Crea `candidature.csv` con l'intestazione `data;azienda;ruolo;localita;url;esito;motivo`.
-3. **CV:** chiedi il percorso del CV attuale (PDF o DOCX). Leggilo e costruisci `cv_master.json` seguendo **esattamente** la struttura di `SKILL_DIR/templates/cv_master.example.json`. Riporta solo ciò che è scritto nel CV, senza abbellire. Copia il file originale in `DATA/cv.pdf`.
+3. **CV:** chiedi il percorso del CV attuale (PDF o DOCX). Leggilo e costruisci `cv_master.json` seguendo **esattamente** la struttura di `SKILL_DIR/templates/cv_master.example.json`. Riporta solo ciò che è scritto nel CV, senza abbellire. Includi `education` (titoli di studio) e `certifications` se il CV li contiene: gli ATS cercano queste sezioni. Copia il file originale in `DATA/cv.pdf`.
+   - Chiedi all'utente quali altri titoli di ruolo accetta per sé (es. "Backend Developer", "Software Engineer") e salvali in `headline_alternatives`. Sono gli unici titoli che i CV adattati potranno usare.
    - Se l'utente vuole candidarsi anche ad annunci in inglese, crea `cv_master_en.json` traducendo fedelmente il master (stessa struttura, stessi fatti).
 4. **Profilo:** parti da `SKILL_DIR/templates/profilo.example.md` e chiedi all'utente (con AskUserQuestion, poche domande per volta) i valori tra `<...>`: parole chiave, località, seniority, soglie, esclusioni, risposte standard. Proponi come opzioni i valori deducibili dal CV (anni per tecnologia, titolo di studio, lingue). Ciò che l'utente non sa o non vuole dire va scritto come `[DA COMPILARE]`. Lascia `Modalità: prova`.
 5. Mostra un riepilogo e chiedi conferma.
@@ -90,18 +91,24 @@ Quando una pagina di risultati è esaurita, passa alla successiva (pulsanti "Pag
 Per ogni offerta selezionata, **prima** di aprire Easy Apply:
 
 1. Lingua: se l'annuncio è in inglese e `DATA/cv_master_en.json` esiste, parti da lì e metti `"lang": "en"`; altrimenti usa `cv_master.json`.
-2. Copia il master e adattalo all'annuncio:
-   - `headline`: il titolo più vicino al ruolo cercato, se coerente con il CV.
-   - `keywords`: 8–11 voci prese dal master, prima quelle citate nell'annuncio.
-   - `profile`: 2–3 frasi riscritte con il lessico dell'annuncio, usando solo fatti del master.
+2. **Parole chiave ATS.** Molte aziende filtrano i CV con un ATS (Applicant Tracking System) che cerca nel testo le parole dell'annuncio. Estrai dall'annuncio 10–20 parole chiave: tecnologie, linguaggi, framework, metodologie, certificazioni e il titolo del ruolo, **scritte esattamente come nell'annuncio**. Prima metti i requisiti obbligatori, poi quelli preferibili. Le varianti della stessa cosa si separano con `|` (es. `"REST API|API REST"`, `"Microservices|Microservizi"`, `"JavaScript|JS"`). Salvale nel campo `"ats_keywords"` del JSON adattato: non vengono stampate nel PDF.
+3. Copia il master e adattalo all'annuncio:
+   - `headline`: il titolo più vicino al ruolo cercato, scelto tra `headline` e `headline_alternatives` del master (se esiste). Non inventare titoli.
+   - `keywords`: 8–11 voci prese dal master, prima quelle citate nell'annuncio, **con la stessa grafia dell'annuncio** se il master le contiene con quel nome.
+   - `profile`: 2–3 frasi riscritte con il lessico dell'annuncio, usando solo fatti del master. Fai comparire in modo naturale le parole chiave ATS che il master contiene.
    - `experience`: stesse esperienze, ruoli e date. Riordina i punti mettendo prima i più pertinenti; puoi riformularli senza aggiungere fatti.
    - `case_studies`: tieni i 3–4 più pertinenti, in ordine di rilevanza (titoli identici al master).
    - `skills`: riordina categorie e voci mettendo prima le richieste. Non aggiungere voci e non alzare i livelli.
-   - Non toccare `name`, `contact`, `languages`, `gdpr`.
-3. Salva in `DATA/cv_adattati/<AAAA-MM-GG>_<azienda>_<jobId>.json` (nome azienda senza spazi o simboli).
-4. Esegui `node <SKILL_DIR>/render_cv.mjs <DATA>/cv_adattati/<file>.json <DATA>/cv_adattati/<Nome_Cognome>_CV_<azienda>.pdf`, dove `<Nome_Cognome>` è il campo `name` del master con `_` al posto degli spazi.
-   - Se risponde `CV RIFIUTATO`, togli gli elementi segnalati e riprova. **Non modificare mai** `cv_master*.json` né `render_cv.mjs` per farlo passare.
+   - Non toccare `name`, `contact`, `languages`, `education`, `certifications`, `gdpr`.
+4. Salva in `DATA/cv_adattati/<AAAA-MM-GG>_<azienda>_<jobId>.json` (nome azienda senza spazi o simboli).
+5. Esegui `node <SKILL_DIR>/render_cv.mjs <DATA>/cv_adattati/<file>.json <DATA>/cv_adattati/<Nome_Cognome>_CV_<azienda>.pdf`, dove `<Nome_Cognome>` è il campo `name` del master con `_` al posto degli spazi.
+   - Se risponde `CV RIFIUTATO`, togli o riformula gli elementi segnalati e riprova. Il controllo blocca competenze e livelli assenti dal master e, nel testo libero (headline, profilo, punti), numeri, sigle e nomi propri che il master non contiene. **Non modificare mai** `cv_master*.json` né `render_cv.mjs` per farlo passare.
    - Se fallisce per altri motivi, usa `DATA/cv.pdf` e annotalo nel report.
+6. **Controllo ATS.** Leggi le righe `ATS:` dell'output:
+   - `DA RECUPERARE`: sono parole dell'annuncio che il master contiene ma questo CV no. Aggiungile (keywords, profilo o punti pertinenti) e rigenera. Ripeti finché non ce ne sono più, al massimo 2 volte.
+   - `assenti dal CV originale`: sono lacune reali. **Non aggiungerle.** Se sono requisiti obbligatori, abbassa il punteggio di corrispondenza; se così scende sotto la soglia di `profilo.md`, registra l'offerta come `scartata` con motivo `ATS: manca <parole>`.
+   - `ATS lettura PDF: ATTENZIONE`: il PDF non si legge bene. Usa `DATA/cv.pdf` e annotalo nel report.
+   - Annota la percentuale ATS: va nel registro (motivo, es. `match 80, ATS 85%`) e nel report.
 
 ## 4. Compilazione e invio Easy Apply
 
@@ -122,7 +129,7 @@ Per ogni offerta selezionata, **prima** di aprire Easy Apply:
 
 Formato della riga del registro (una per offerta, scrivila subito, non a fine giro):
 ```
-2026-01-15;Acme S.p.A.;Full Stack Developer;Milano (ibrido);https://www.linkedin.com/jobs/view/1234567890/;inviata;match 80
+2026-01-15;Acme S.p.A.;Full Stack Developer;Milano (ibrido);https://www.linkedin.com/jobs/view/1234567890/;inviata;match 80, ATS 85%
 ```
 
 ## 5. Regole di sicurezza (non derogabili)
@@ -145,8 +152,8 @@ Scrivi `DATA/report/AAAA-MM-GG.md` (se esiste già, aggiungi una sezione `## Gir
 **Inviate:** N · **Saltate:** N · **Scartate:** N · **Stato:** completato / interrotto (motivo)
 
 ## ✅ Inviate
-| Azienda | Ruolo | Località | Match | CV inviato (lingua + cosa è stato messo in evidenza) | Link |
-|---|---|---|---|---|---|
+| Azienda | Ruolo | Località | Match | ATS | CV inviato (lingua + cosa è stato messo in evidenza) | Link |
+|---|---|---|---|---|---|---|
 
 ## ⏭️ Saltate (servono info da te)
 | Azienda | Ruolo | Motivo |
