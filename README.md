@@ -4,9 +4,10 @@ Una skill per [Claude Code](https://claude.com/claude-code) che fa il "giro di c
 
 1. **cerca** le offerte con "Candidatura semplice" (Easy Apply) per le tue parole chiave e località;
 2. **scarta** quelle non adatte (seniority, stack, stipendio, sede, aziende escluse) e dà un punteggio di corrispondenza alle altre;
-3. **adatta il CV** a ogni annuncio (italiano o inglese) riordinando e riformulando, **senza inventare nulla**: uno script blocca qualunque competenza, azienda o data che non sia nel tuo CV originale;
-4. **compila e invia** il modulo usando solo le risposte che hai scritto tu;
-5. alla fine ti consegna un **report** con inviate, saltate (domande a cui non sapeva rispondere) e scartate.
+3. **adatta il CV** a ogni annuncio (italiano o inglese) riordinando e riformulando, **senza inventare nulla**: uno script blocca competenze, livelli, esperienze, date, numeri e nomi propri che non sono nel tuo CV originale;
+4. **controlla l'ATS**: misura quante parole chiave dell'annuncio compaiono nel CV, recupera quelle che hai davvero ma non erano in evidenza e segnala le lacune reali (senza aggiungerle). Se è installato `pdftotext`, verifica anche che il PDF si legga come lo legge un ATS;
+5. **compila e invia** il modulo usando solo le risposte che hai scritto tu;
+6. alla fine ti consegna un **report** con inviate, saltate (domande a cui non sapeva rispondere) e scartate.
 
 Se una domanda obbligatoria non ha risposta nel tuo profilo, la candidatura viene saltata e la domanda finisce nel report: Claude non inventa risposte.
 
@@ -22,6 +23,7 @@ Se una domanda obbligatoria non ha risposta nel tuo profilo, la candidatura vien
 | Node.js 18+ | `node --version` | https://nodejs.org (versione LTS) |
 | Google Chrome | — | https://www.google.com/chrome (vanno bene anche Chromium o Edge) |
 | Server MCP `chrome-devtools` | `claude mcp list` | vedi sotto |
+| `pdftotext` (facoltativo, per il controllo di lettura ATS del PDF) | `pdftotext -v` | Windows: incluso in Git for Windows (la shell usata da Claude Code); macOS: `brew install poppler`; Linux: pacchetto `poppler-utils` |
 
 Installa il server MCP che permette a Claude di usare il browser (una volta sola, nel terminale e **non** dentro Claude Code):
 
@@ -122,7 +124,7 @@ Puoi modificare `profilo.md` a mano quando vuoi, oppure chiedere a Claude di agg
 ## 6. Personalizzazione
 
 - **Limiti:** in `profilo.md`, sezione "Limiti" (di default massimo 15 candidature al giorno e una pausa casuale di 45–120 secondi tra una e l'altra).
-- **Stile del CV:** modifica il CSS in `linkedin-apply/render_cv.mjs`.
+- **Stile del CV:** modifica il CSS in `linkedin-apply/render_cv.mjs`. Il layout è già pensato per gli ATS: una colonna, testo selezionabile, titoli di sezione standard, link scritti per esteso.
 - **Chrome in un percorso non standard:** imposta la variabile `CHROME_PATH`.
 
 ## 7. Problemi comuni
@@ -140,7 +142,10 @@ Devi accedere nella finestra di Chrome aperta dal server MCP, non nel tuo browse
 Controlla con `node ~/.claude/skills/linkedin-apply/render_cv.mjs --check`. Se Chrome è installato in un percorso insolito, imposta `CHROME_PATH` con il percorso completo dell'eseguibile.
 
 **"CV RIFIUTATO".**
-È il blocco anti-invenzioni che funziona: Claude ha provato a scrivere qualcosa che non è nel tuo CV. La skill toglie l'elemento e riprova da sola. Se una competenza che hai davvero viene rifiutata, aggiungila a `cv_master.json`.
+È il blocco anti-invenzioni che funziona: Claude ha provato a scrivere qualcosa che non è nel tuo CV. La skill toglie l'elemento e riprova da sola. Se una competenza che hai davvero viene rifiutata, aggiungila a `cv_master.json`. Se viene rifiutato un titolo di ruolo (es. "Software Engineer"), aggiungilo a `headline_alternatives` nel master: sono i soli titoli che la skill può usare.
+
+**Cos'è la percentuale ATS nel report?**
+Molte aziende filtrano i CV con un ATS (Applicant Tracking System) che cerca le parole dell'annuncio. La percentuale indica quante parole chiave dell'annuncio compaiono nel CV inviato. Le parole che mancano perché non sono nel tuo CV originale restano fuori: se le hai davvero, aggiungile a `cv_master.json`.
 
 **Nel modulo c'è un'email diversa da quella del profilo.**
 LinkedIn propone solo le email collegate al tuo account. Per usarne un'altra aggiungila nelle impostazioni di LinkedIn: la skill non modifica il tuo account. Il CV allegato riporta comunque l'email di `cv_master.json`.

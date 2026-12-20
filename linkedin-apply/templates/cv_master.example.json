@@ -1,6 +1,7 @@
 {
   "name": "Mario Rossi",
   "headline": "FULL STACK DEVELOPER",
+  "headline_alternatives": ["Sviluppatore Full Stack", "Java Developer", "Backend Developer"],
   "contact": {
     "location": "Bologna (BO)",
     "phone": "333 000 0000",
@@ -52,6 +53,10 @@
     { "category": "Strumenti", "items": "Docker, Git, Linux." },
     { "category": "Architetture", "items": "REST, MVC." }
   ],
+  "education": [
+    { "title": "Diploma di Perito Informatico", "institution": "ITIS Esempio, Bologna", "period": "2016 – 2021" }
+  ],
+  "certifications": [],
   "languages": "Italiano (Madrelingua), Inglese (B1).",
   "gdpr": "Autorizzo il trattamento dei dati personali ai sensi del Reg. UE 2016/679 (GDPR)."
 }
