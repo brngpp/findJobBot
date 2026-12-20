@@ -1,0 +1,11 @@
+# Dati personali: non devono mai finire nel repository
+profilo.md
+cv_master.json
+cv_master_en.json
+cv.pdf
+*.pdf
+candidature.csv
+cv_adattati/
+report/
+.tmp/
+.env

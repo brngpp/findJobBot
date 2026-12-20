@@ -1,0 +1,57 @@
+{
+  "name": "Mario Rossi",
+  "headline": "FULL STACK DEVELOPER",
+  "contact": {
+    "location": "Bologna (BO), Italy",
+    "phone": "+39 333 000 0000",
+    "email": "mario.rossi@example.com",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "linkedin_url": "https://www.linkedin.com/in/mario-rossi-example/",
+    "github_url": "https://github.com/mario-rossi-example"
+  },
+  "keywords": [
+    "Java",
+    "Spring Boot",
+    "TypeScript",
+    "Angular",
+    "SQL",
+    "Docker",
+    "REST API",
+    "Git"
+  ],
+  "profile": "FULL STACK DEVELOPER with 3 years of experience building business web applications. Experienced with Spring Boot on the back end and Angular on the front end, REST API integration and relational databases.",
+  "experience": [
+    {
+      "role": "Full-Stack Developer",
+      "period": "January 2023 – Present",
+      "company": "Azienda Esempio S.r.l.",
+      "bullets": [
+        { "title": "API Development", "text": "Designed and built REST APIs with Spring Boot for an order management system." },
+        { "title": "Frontend", "text": "Built Angular interfaces with reusable components." },
+        { "title": "Database", "text": "Modeled and optimized queries on PostgreSQL." }
+      ]
+    },
+    {
+      "role": "Junior Developer",
+      "period": "March 2022 – December 2022",
+      "company": "Software House Demo",
+      "bullets": [
+        { "title": "Maintenance", "text": "Bug fixing and small enhancements on existing Java applications." }
+      ]
+    }
+  ],
+  "case_studies": [
+    { "title": "TodoCloud – Task Management", "text": "Angular + Spring Boot app with JWT authentication, deployed with Docker." },
+    { "title": "Weather Dashboard", "text": "TypeScript dashboard consuming public APIs with real-time charts." },
+    { "title": "Automation Scripts", "text": "Collection of scripts automating backups and reports." }
+  ],
+  "skills": [
+    { "category": "Languages", "items": "Java (Advanced), TypeScript, SQL." },
+    { "category": "Frameworks", "items": "Spring Boot, Angular." },
+    { "category": "Tools", "items": "Docker, Git, Linux." },
+    { "category": "Architectures", "items": "REST, MVC." }
+  ],
+  "languages": "Italian (Native), English (B1).",
+  "gdpr": "I authorize the processing of my personal data pursuant to EU Regulation 2016/679 (GDPR)."
+}

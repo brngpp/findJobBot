@@ -1,0 +1,57 @@
+{
+  "name": "Mario Rossi",
+  "headline": "FULL STACK DEVELOPER",
+  "contact": {
+    "location": "Bologna (BO)",
+    "phone": "333 000 0000",
+    "email": "mario.rossi@example.com",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "linkedin_url": "https://www.linkedin.com/in/mario-rossi-example/",
+    "github_url": "https://github.com/mario-rossi-example"
+  },
+  "keywords": [
+    "Java",
+    "Spring Boot",
+    "TypeScript",
+    "Angular",
+    "SQL",
+    "Docker",
+    "API REST",
+    "Git"
+  ],
+  "profile": "FULL STACK DEVELOPER con 3 anni di esperienza nello sviluppo di applicazioni web gestionali. Esperienza con Spring Boot lato back end e Angular lato front end, integrazione di API REST e database relazionali.",
+  "experience": [
+    {
+      "role": "Sviluppatore Full-Stack",
+      "period": "Gennaio 2023 – Presente",
+      "company": "Azienda Esempio S.r.l.",
+      "bullets": [
+        { "title": "Sviluppo API", "text": "Progettazione e sviluppo di API REST con Spring Boot per un gestionale ordini." },
+        { "title": "Frontend", "text": "Sviluppo di interfacce in Angular con componenti riutilizzabili." },
+        { "title": "Database", "text": "Modellazione e ottimizzazione di query su PostgreSQL." }
+      ]
+    },
+    {
+      "role": "Junior Developer",
+      "period": "Marzo 2022 – Dicembre 2022",
+      "company": "Software House Demo",
+      "bullets": [
+        { "title": "Manutenzione", "text": "Correzione di bug e piccole evoluzioni su applicazioni Java esistenti." }
+      ]
+    }
+  ],
+  "case_studies": [
+    { "title": "TodoCloud – Gestione attività", "text": "Applicazione Angular + Spring Boot con autenticazione JWT e deploy con Docker." },
+    { "title": "Meteo Dashboard", "text": "Dashboard TypeScript che consuma API pubbliche e mostra grafici in tempo reale." },
+    { "title": "Script di automazione", "text": "Raccolta di script per automatizzare backup e report." }
+  ],
+  "skills": [
+    { "category": "Linguaggi", "items": "Java (Advanced), TypeScript, SQL." },
+    { "category": "Framework", "items": "Spring Boot, Angular." },
+    { "category": "Strumenti", "items": "Docker, Git, Linux." },
+    { "category": "Architetture", "items": "REST, MVC." }
+  ],
+  "languages": "Italiano (Madrelingua), Inglese (B1).",
+  "gdpr": "Autorizzo il trattamento dei dati personali ai sensi del Reg. UE 2016/679 (GDPR)."
+}
