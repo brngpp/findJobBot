@@ -74,6 +74,11 @@
 - Cosa si può fare: riordinare punti e sezioni, scegliere i case study pertinenti (3–4), riscrivere headline, profilo e keywords usando il lessico dell'annuncio, mettere prima le competenze richieste.
 - Cosa NON si può fare (il generatore lo blocca): aggiungere tecnologie, aziende, ruoli, date, lauree o certificazioni non presenti nel master, o alzare i livelli (Expert/Advanced).
 
+## Strumenti da aggiungere in automatico (facoltativo, togli la sezione se non la vuoi)
+Se l'ATS segnala come assente uno **strumento di lavoro quotidiano o una metodologia** che usi davvero, aggiungilo a entrambi i master nella categoria "Strumenti"/"Tools" o "Metodologie"/"Methodologies", sempre senza livello, e annotalo nel report.
+- **Sì, aggiungi:** <es. build tool (Maven, Gradle, npm), Jira/Confluence, Git/GitHub/GitLab, CI/CD di base, IDE, Postman/Swagger, Agile/Scrum, Unit Testing, Code Review>
+- **No, non aggiungere mai:** linguaggi, framework, database, piattaforme cloud, certificazioni, titoli di studio, anni di esperienza, livelli.
+
 ## Lettera / messaggio (se richiesto)
 Max 5 righe, nella lingua dell'annuncio, solo fatti del CV. Esperienze da citare: <ruolo attuale e cosa fai; progetto più rilevante>.
 Collega 1–2 requisiti dell'annuncio a esperienze reali.

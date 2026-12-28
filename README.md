@@ -99,6 +99,10 @@ Finché `profilo.md` dice `Modalità: prova`, la skill fa tutto tranne l'ultimo 
 
 Quando sei soddisfatto, rispondi "sì" alla domanda di fine giro, oppure cambia a mano la riga in `Modalità: reale`. Dal giro successivo le candidature partono davvero.
 
+### Annunci ghost
+
+Alcune aziende ripubblicano lo stesso annuncio di continuo senza assumere davvero. La skill non si candida mai due volte alla stessa offerta, cioè stessa azienda e stesso ruolo, anche se l'ID è cambiato. Se un'offerta a cui ti sei già candidato ricompare ripubblicata, la marca come **ghost** (`esito=ghost` in `candidature.csv`). Da quel momento la scarta a ogni giro e la elenca nel report, nella sezione "👻 Ghost".
+
 ## 5. Dove finiscono i tuoi dati
 
 **Tutto ciò che è personale resta sul tuo computer**, in una cartella separata dalla skill:
