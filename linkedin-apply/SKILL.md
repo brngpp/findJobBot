@@ -79,7 +79,11 @@ dove `<codici>` sono i codici del livello di esperienza di `profilo.md`, separat
 
 Per ogni scheda nella lista dei risultati:
 1. Ricava l'ID dell'offerta (vedi ricette, sezione 7). Se l'ID è già in `candidature.csv`, salta senza registrare. Eccezione: in modalità `reale` le righe con `esito=prova` non contano, quindi riconsidera l'offerta e aggiungi una nuova riga.
+   - **Unico controllo da fare prima di saltare:** se quell'ID ha una riga `esito=inviata` e la scheda dice "Pubblicata/Ripubblicata N giorni fa", con una data di pubblicazione (oggi − N) **successiva** alla data della candidatura, l'annuncio è stato ripubblicato dopo che ti eri candidato: applica la regola **ghost** qui sotto.
 2. Leggi titolo, azienda, località, modalità e descrizione completa.
+   - **Già candidato (anche con ID diverso):** se in `candidature.csv` c'è una riga `esito=inviata` o `ghost` con la **stessa azienda** e lo **stesso ruolo** (confronta i titoli normalizzati: minuscole, senza punteggiatura, senza aggiunte come "(m/f)", "– Full Remote", "Junior & Senior"), non candidarti di nuovo. Se l'azienda era già marcata `ghost`, registra una riga `ghost` con motivo `ghost: già segnalato`. Altrimenti è la stessa offerta ripubblicata con un nuovo ID: applica la regola **ghost**.
+   - **Regola ghost:** registra l'offerta con `esito=ghost` e motivo `ghost: ripubblicata dopo candidatura del <data>`. Niente CV e niente candidatura. Da quel momento ogni ricomparsa della stessa azienda e dello stesso ruolo si scarta subito come `ghost`. Elencale nel report nella sezione "👻 Ghost".
+   - Un annuncio **non** è ghost solo perché è "Ripubblicato": se non ti eri candidato, valutalo normalmente.
 3. Applica la sezione **Selezione** di `profilo.md`: filtri di esclusione e punteggio di corrispondenza 0–100 rispetto al CV. Se l'offerta non è adatta o il punteggio è sotto la soglia, registrala come `scartata` con un motivo breve (es. `richiede 8 anni`, `stack PHP`, `match 60`).
 4. Se c'è solo "Candidati" (link esterno) e non "Candidatura semplice" / "Easy Apply", registrala come `scartata` con motivo `no easy apply`.
 5. Se risulta già "Candidatura inviata" / "Applied", registrala come `già inviata`.
@@ -106,7 +110,7 @@ Per ogni offerta selezionata, **prima** di aprire Easy Apply:
    - Se fallisce per altri motivi, usa `DATA/cv.pdf` e annotalo nel report.
 6. **Controllo ATS.** Leggi le righe `ATS:` dell'output:
    - `DA RECUPERARE`: sono parole dell'annuncio che il master contiene ma questo CV no. Aggiungile (keywords, profilo o punti pertinenti) e rigenera. Ripeti finché non ce ne sono più, al massimo 2 volte.
-   - `assenti dal CV originale`: sono lacune reali. **Non aggiungerle.** Se sono requisiti obbligatori, abbassa il punteggio di corrispondenza; se così scende sotto la soglia di `profilo.md`, registra l'offerta come `scartata` con motivo `ATS: manca <parole>`.
+   - `assenti dal CV originale`: sono lacune reali. **Non aggiungerle**, con un'unica eccezione: se `profilo.md` ha una sezione "Strumenti da aggiungere in automatico", le voci che rientrano in quella sezione vanno aggiunte ai master come indicato lì. È una decisione dell'utente, non un modo per far passare il controllo; annotala nel report. Per le altre lacune: se sono requisiti obbligatori, abbassa il punteggio di corrispondenza; se così scende sotto la soglia di `profilo.md`, registra l'offerta come `scartata` con motivo `ATS: manca <parole>`.
    - `ATS lettura PDF: ATTENZIONE`: il PDF non si legge bene. Usa `DATA/cv.pdf` e annotalo nel report.
    - Annota la percentuale ATS: va nel registro (motivo, es. `match 80, ATS 85%`) e nel report.
 
@@ -149,7 +153,7 @@ Scrivi `DATA/report/AAAA-MM-GG.md` (se esiste già, aggiungi una sezione `## Gir
 ```markdown
 # Report candidature LinkedIn — GG/MM/AAAA
 
-**Inviate:** N · **Saltate:** N · **Scartate:** N · **Stato:** completato / interrotto (motivo)
+**Inviate:** N · **Saltate:** N · **Scartate:** N · **Ghost:** N · **Stato:** completato / interrotto (motivo)
 
 ## ✅ Inviate
 | Azienda | Ruolo | Località | Match | ATS | CV inviato (lingua + cosa è stato messo in evidenza) | Link |
@@ -161,6 +165,11 @@ Scrivi `DATA/report/AAAA-MM-GG.md` (se esiste già, aggiungi una sezione `## Gir
 
 ## ❌ Scartate (non adatte)
 Riassunto breve per motivo (es. "5 × richiedevano più di 6 anni", "4 × stack diverso").
+
+## 👻 Ghost (ripubblicate dopo la tua candidatura)
+| Azienda | Ruolo | Candidatura del | Rivista il | Link |
+|---|---|---|---|---|
+(ometti la sezione se è vuota)
 
 ## 📝 Da aggiungere a profilo.md
 Domande nuove incontrate, raggruppate e senza doppioni, con una risposta suggerita quando è deducibile dal CV.
@@ -186,6 +195,11 @@ Alla fine proponi all'utente di rispondere alle domande della sezione "Da aggiun
 - La checkbox "Segui <azienda>" a volte non è cliccabile direttamente: clicca il testo accanto e verifica con `evaluate_script` (`el => el.checked`).
 - Chiudendo il modale a metà, LinkedIn chiede "Salvare questa candidatura?". Rispondi sempre **"Elimina"/"Discard"**, altrimenti restano bozze.
 - Le domande "Quanti anni di esperienza hai con X?" sono campi numerici che accettano solo interi.
+- **Filtri della nuova interfaccia:** `/jobs/search/` reindirizza a `/jobs/search-results/` perdendo `location`, `f_E` e `f_WT`. Aprendo direttamente `/jobs/search-results/?...` i parametri restano nell'URL ma località e "da remoto" vengono comunque ignorati: la maggior parte dei risultati è in sede o ibrida altrove. Pagine successive: `&start=25`, `&start=50`.
+- **Ricerca per città:** scrivere la città **dentro le parole chiave** (es. `keywords=IT%20Bologna`) attiva il filtro geografico vero ("Bologna (40 km)"). Funziona meglio con termini brevi; con più parole la ricerca IA può restituire risultati assurdi (es. altri Paesi).
+- **Ricerca da remoto:** scrivere `da remoto` **dentro le parole chiave** (es. `keywords=Java%20Developer%20da%20remoto`) restituisce davvero offerte "Italia (Da remoto)" / "UE (Da remoto)", anche se la località mostrata resta quella del profilo. La lista carica le schede man mano: scorri il contenitore scrollabile della lista prima di leggere i `componentkey`.
+- **Leggere un annuncio:** aprendo `/jobs/view/<id>/`, il testo sta in `document.body.innerText` tra "Informazioni sull’offerta di lavoro" e "… altro". Nel modale Easy Apply `document.querySelector('[role=dialog]')` può restituire null: per leggere lo stato di radio e checkbox usa `take_snapshot` su file.
+- Il pulsante Easy Apply nella pagina dell'offerta ha l'etichetta "Candidatura semplice per questa offerta di lavoro". Dopo il caricamento del CV compare l'avviso "CV caricato" e il nuovo file risulta già selezionato (`radio ... checked`).
 
 ## 8. Insegnare nuovi flussi (Chrome DevTools Recorder)
 
